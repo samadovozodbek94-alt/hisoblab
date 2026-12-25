@@ -1,0 +1,1 @@
+CREATE TABLE progress (token TEXT PRIMARY KEY, data TEXT NOT NULL);
