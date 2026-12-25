@@ -1,3 +1,15 @@
-dist/
 node_modules/
-HisobLab.html
+dist/
+Excel/
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+.wrangler/
+*.log
+.DS_Store
+coverage/
+report-*.json
+summary-*.json
+task-*.json

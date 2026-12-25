@@ -1,68 +1,81 @@
-# HisobLab 2.3
+![HisobLab — Excel in Uzbek](hisoblab-banner.png)
 
-## Saytni ochish
+[**O‘zbekcha qo‘llanma**](README.uz.md) · [Open the hosted course](https://hisoblab.ozod-samadov-3154.chatgpt.site) · [Download offline](https://github.com/samadovozodbek94-alt/hisoblab/releases/latest) · [Contribute](CONTRIBUTING.md)
 
-Arxivni alohida papkaga chiqaring. HisobLab.html faylini Chrome yoki Edge orqali oching. 15 ta modul, 180 ta asosiy dars, simulyator, Excel andozalari va testlar oflayn ishlaydi. Serverga bog‘liq xizmatlar faqat onlayn nusxada mavjud.
+[![Build and test](https://github.com/samadovozodbek94-alt/hisoblab/actions/workflows/ci.yml/badge.svg)](https://github.com/samadovozodbek94-alt/hisoblab/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/samadovozodbek94-alt/hisoblab)](https://github.com/samadovozodbek94-alt/hisoblab/releases) [![Code license](https://img.shields.io/badge/code-MIT-00734b)](RIGHTS.md)
 
-## 2.1 va 2.2 dan ko‘chish
+# HisobLab
 
-1. Eski nusxada Sozlamalar → JSON eksport tugmasi bilan profilingizni saqlang.
-2. Yangi nusxada Sozlamalar → JSON import tugmasi orqali shu faylni tanlang. Joriy mahalliy profil almashtirilishini hisobga oling.
-3. Statistika, konspektlar va saqlangan darslarni tekshiring. Zaxira faylini saqlab qo‘ying.
+Learn spreadsheet skills in Uzbek by working through accounting tasks. Find duplicate invoices, reconcile a bank statement or translate a Russian Excel formula into English. The course runs in a browser, including offline.
 
-Eski va yangi nusxalarni bir vaqtning o‘zida tahrirlamang. Brauzer turli manzildagi fayllar uchun alohida xotiradan foydalanishi mumkin. Eski profilning saqlash kaliti o‘zgarmagan. Import avtomatik sinxronlashni o‘chiradi. Serverdagi qo‘shimcha dars topilmasa, kurslar ro‘yxati ochiladi. Bunday darsning qaydlari va ballari zaxirada qoladi. JSON serverdagi dars matnlari yoki biriktirilgan fayllarni ko‘chirmaydi.
+**15 modules · 180 lessons · 900 workbook exercises · 360 final exam questions**
 
-## O‘qish va baholash
+## Try one lesson
 
-Kurslar bo‘limida darsni tanlang. Har bir darsda Nazariya, Namuna, Mashq va Test bor. Asl dars mashqiga to‘g‘ri son yoki formula kiritish 100 ball beradi. Simulyator va “Yangi misol” natijalari profilga yozilmaydi. Statistika eng yaxshi ballni saqlaydi. Alohida testlar tarixga yoziladi.
+1. Open the [course](https://hisoblab.ozod-samadov-3154.chatgpt.site) or extract the **HisobLab** ZIP attached to a [release](https://github.com/samadovozodbek94-alt/hisoblab/releases). Open `HisobLab.html` in Chrome or Edge.
+2. In **Kurslar**, open **Katak havolalari**. Multiply the dollar amount in B5 by the exchange rate in B2 using `=B5*$B$2`.
+3. Change the exchange rate and see why the reference to B2 must stay fixed. Complete the practice and the quiz. The simulator lets you experiment without changing your grade.
 
-Har bir dars faylida «Mustaqil 1» dan «Mustaqil 5» gacha beshta mashq bor. Har bir to‘g‘ri bajarilgan varaq 20 ball beradi. 1-darsda «Mustaqil 1» varag‘idagi B2 ni 12700 ga o‘zgartiring, C5:C10, C11 va B16:D17 ni formulalar bilan to‘ldiring. Qolgan barcha mashqlarda javob formulasi H3 ga yoziladi. Manba jadvali o‘zgarsa, tekshiruv shu varaq uchun 0 ball beradi va qaysi katakni tiklash kerakligini ko‘rsatadi. Tahrirlangan XLSX faylini saytga yuklang. Simulyator RU va EN funksiyalarining o‘quv to‘plamini taniydi. Excelning barcha muqobil formulalarini tanimasligi mumkin. M, VBA, SQL, DAX va PBIX ishlari tegishli dasturlarda bajariladi.
+[![HisobLab dashboard with course progress and study plan](dashboard.png)](dashboard.png)
 
-Kurs sertifikati uchun 180 ta asosiy darsning har birida kamida 80 ball, yakuniy imtihonda esa kamida 80% to‘g‘ri javob kerak. 360 savolda chegara 288 ta. Sertifikat o‘quv natijasini bildiradi va rasmiy attestatsiya o‘rnini bosmaydi. Onlayn rejimda ismni to‘ldiring, bulutga saqlang va Portfolio → Sertifikat olish tugmasidan foydalaning. Sertifikatni tekshirish va chop etish uchun reyestrga ulanish kerak.
+## Workshop · Ustaxona
 
-## Qo‘shimcha darslar
+The 2.4 download includes a workshop with Uzbek, Russian and English controls. The main course is in Uzbek. Hosted and downloadable versions can differ.
 
-Mahalliy tahrir faqat o‘z profilingizda ishlaydi. Administrator sifatida serverga kiritilgan o‘zgarishlarni barcha o‘quvchilar ko‘radi. Mahalliy tahrir bir xil raqamli umumiy darsdan ustun turadi. Asosiy darslarda har mavzuga beshta test va har bir imtihon turida ikkitadan savol ajratilgan. Yakuniy imtihonda dastlab 360 ta savol bor. Eski 180 va 190 savollik urinishlar ham baholanadi.
+| Tool | What you can do |
+| --- | --- |
+| Formula translator | Switch between 42 EN/RU function pairs. See hints for separators, quotes and parentheses. |
+| Journal entries | Choose debit and credit accounts for three transactions and check the reasoning. |
+| Classroom | Assign a range of lessons, share a JSON task and combine voluntary reports locally. [Pilot guide](PILOT.md) |
 
-Yangi darsga oddiy savol va javob kiritish mumkin. Excel andozasi kerak bo‘lsa, “Mustaqil mashq qo‘shish”ni oching. Mashq savolini, jadvalni va nazorat formulasini kiriting. Jadvalga sarlavha va 1–8 qator, har qatorga 1–4 ta ustun kiriting. Ajratgich sifatida | yoki tabulyatsiya ishlating.
+[![Formula translator showing Russian and English versions of IF and ROUND](workshop.png)](workshop.png)
 
-Masalan, “Jami xarid qancha?” mashqi uchun quyidagi jadvalni kiriting.
+<details>
+<summary>See the practice simulator</summary>
 
-```text
-Soni | Narxi
-3 | 25
-5 | 10
+![Practice simulator](simulator.png)
+
+</details>
+
+## Reuse the translator
+
+Copy [formula-kit.mjs](formula-kit.mjs) and the [MIT notice](LICENSE) into your project. This ES module has no dependencies and imports no course data.
+
+```js
+import { translate } from './formula-kit.mjs'
+translate('=IF(B2>0,ROUND(B2*1.2,2),0)', 'en')
+// =ЕСЛИ(B2>0;ОКРУГЛ(B2*1,2;2);0)
+translate('=СУММ(A2;B2)', 'ru')
+// =SUM(A2,B2)
 ```
 
-Nazorat formulasi `=SUMPRODUCT(A2:A3,B2:B3)` bo‘ladi. Sonli natija 125. Qo‘shimcha PDF yoki XLSX hajmi 350 000 baytdan oshmasligi kerak.
+The second argument is the **source** locale. The translator handles the course subset, quoted strings and decimal separators. It does not evaluate expressions or support structured references and array constants. Check the destination spreadsheet’s regional settings. See [developer notes](DEVELOPMENT.md).
 
-## Administrator uchun
+## Build and test
 
-Boshqaruv → Darslar, imtihon va fayllar → Qo‘shimcha imtihon savoli bo‘limida darsni va kerakli sinovlarni tanlang. Har darsda bitta qo‘shimcha savol saqlanadi. Avvalgi versiyada saqlangan savollar dars, modul va tegishli oraliq sinovga qo‘shiladi. Yakuniy imtihonga qo‘shish uchun shu turga alohida belgi qo‘ying. 181-darsdan boshlab qo‘shimcha darslar standart 36 ta oraliq sinovga kirmaydi.
-
-Mavjud D1 uchun yangi jadval shart emas. Eski imtihonlarning kalitlari catalog jadvalidagi examrev yozuvlarida saqlanadi. Ularni o‘chirmang. Server va interfeysni birgalikda 2.3 ga yangilang. Eski sahifalarni yoping. 2.3 zaxirasini avvalgi versiyaga import qilish tavsiya etilmaydi.
-
-## Server va yig‘ish
-
-Loyihani qayta yig‘ish uchun Node.js 24 va npm kerak. Tayyor HTML faylini ochish uchun ularni o‘rnatish shart emas.
+Use Node.js 24 with npm. From the repository root run
 
 ```sh
 npm ci
-npm run workbooks
-npm run build
-npm test
+npm run check
 ```
 
-- `npm run build:offline` faqat HisobLab.html faylini yaratadi. Hosting papkasi shart emas.
-- `npm run build:server` server modulini, manifestni va bazaga tegishli SQL fayllarini dist ichiga yozadi.
-- `npm run build` ikkala nusxani yaratadi. `npm test` yig‘ilgan server va manba kodini tekshiradi.
-- Worker kirish fayli `dist/server/index.js`. Arxivdagi `.openai/hosting.json` ko‘chma sozlama bo‘lib, D1 bazasi uchun DB bog‘lanishini belgilaydi. Eski akkauntning loyiha identifikatori yoki maxfiy kalitlari kiritilmagan.
-- ChatGPT Sites orqali nashr qilishda ro‘yxatdan o‘tgan loyihaning haqiqiy `project_id` qiymatini manba manifestida saqlang yoki yig‘ish muhitida `SITES_PROJECT_ID` ni belgilang. Qayta yig‘ib, `npm run validate -- --publish` bilan identifikator borligini tekshiring. Bu buyruq saytni internetga chiqarmaydi.
-- Yangi D1 bazasini DB nomi bilan bog‘lang. Platforma migratsiyani avtomatik bajarmasa, drizzle papkasidagi SQL fayllarini ketma-ket bir martadan qo‘llang. 2.1 bazasiga yangi migratsiya talab qilinmaydi. Mavjud bazada oldin bajarilgan fayllarni takrorlamang.
-- `ADMIN_DIGEST` muhit siriga administrator kalitining SHA-256 hex qiymatini sozlang. Kalit va bulut profili kodini hech kimga bermang. Google orqali kirish uchun administrator panelida ochiq OAuth Web Client ID ni kiriting. Ruxsat berilgan manzil saytning HTTPS manzili bilan mos bo‘lsin.
-- QR kod avtomatik joriy sayt manzilidan foydalanadi. Alohida reyestr domeni kerak bo‘lsa, yig‘ishda `CERT_ORIGIN` ni o‘sha reyestrning HTTPS manziliga sozlang. U ayni sertifikatlar bazasini o‘qishi kerak.
-- Onlayn rejim uchun Worker va baza ishlashi kerak. HTML faylini oddiy statik hostingga ko‘chirish server xizmatlarini yoqmaydi.
+This generates the 180 XLSX workbooks, builds offline HTML and a Worker, then tests the formula engine, grading, classroom reports and a temporary SQLite database. Open `HisobLab.html` locally. A personal account, cloud keys and a production database are unnecessary for these tests.
 
-## Sinov doirasi
+| Area | Entry points |
+| --- | --- |
+| UI and classroom | [app.jsx](app.jsx), [classroom.jsx](classroom.jsx), [cohort.mjs](cohort.mjs) |
+| Formulas and grading | [formula-kit.mjs](formula-kit.mjs), [engine.js](engine.js), [workbook.js](workbook.js) |
+| Server and storage | [server.txt](server.txt), [drizzle](drizzle), [build.cjs](build.cjs) |
 
-Yig‘ish va avtomatik tekshiruvlar Node.js 24 da ishlaydi. Excel fayllaridagi hisoblar LibreOffice Calc bilan solishtirildi. Qo‘shimcha testlar audit23.cjs va servertest.mjs ichida. Batafsil qamrov TEKSHIRUV.txt da. Microsoft Excel va Google orqali kirish alohida tekshirishni talab qiladi.
+**Data** · Offline progress lives in your browser. Export a JSON backup from **Sozlamalar** before switching devices. Online sync and certificate verification require a configured server. Never upload a real learner profile to an issue.
+
+## Join the project
+
+[Report a bug or propose an improvement](https://github.com/samadovozodbek94-alt/hisoblab/issues/new/choose) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md) · [Private security reports](SECURITY.md)
+
+First contribution idea: add a failing example for an EN/RU translation edge case in [test-kit.mjs](test-kit.mjs). Include the input, expected output and spreadsheet locale. Reports in Uzbek, Russian and English are welcome.
+
+## Code and content rights
+
+The original software code is [MIT licensed](LICENSE). **Lessons, assessment content, workbook templates and branding are reserved**, including content embedded in code or bundles. Read the [scope and exclusions](RIGHTS.md) before reusing files. [Third-party notices](THIRD_PARTY_NOTICES.txt) · [Font license](Font-LICENSE).

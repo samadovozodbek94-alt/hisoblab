@@ -1,8 +1,6 @@
 import { labs } from './course.js'
-export const ru =
-  'СУММЕСЛИМН SUMIFS СЧЁТЕСЛИМН COUNTIFS СУММЕСЛИ SUMIF СЧЁТЕСЛИ COUNTIF СУММПРОИЗВ SUMPRODUCT СУММ SUM СРЗНАЧЕСЛИ AVERAGEIF СРЗНАЧ AVERAGE ВПР VLOOKUP ГПР HLOOKUP ПОИСКПОЗ MATCH ИНДЕКС INDEX ЕСЛИОШИБКА IFERROR ЕСЛИ IF ИЛИ OR И AND ОКРУГЛ ROUND ОКРУГЛВВЕРХ ROUNDUP МИН MIN МАКС MAX ЦЕЛОЕ INT ОСТАТ MOD ПРОМЕЖУТОЧНЫЕ.ИТОГИ SUBTOTAL НАИБОЛЬШИЙ LARGE РАНГ RANK РАНГ.РВ RANK.EQ ВЫБОР CHOOSE ДЛСТР LEN ЗНАЧЕН VALUE ЛЕВСИМВ LEFT ПРАВСИМВ RIGHT ПСТР MID СЖПРОБЕЛЫ TRIM ДАТА DATE ДЕНЬ DAY КОНМЕСЯЦА EOMONTH ЧИСТРАБДНИ NETWORKDAYS СЧЁТЗ COUNTA СЧЁТ COUNT ТЕКСТ TEXT ЧПС NPV ПОДСТАВИТЬ SUBSTITUTE'.split(
-    ' ',
-  )
+import { pairs } from "./formula-kit.mjs"
+export const ru = pairs.flat()
 const dict = Object.fromEntries(ru.flatMap((s, i) => (i % 2 ? [[s, ru[i - 1]]] : [])))
 const outside = (f, fn) =>
   f

@@ -1,3 +1,4 @@
+import Classroom from './classroom.jsx'
 import {
   hasPractice,
   prepareLesson,
@@ -84,6 +85,7 @@ const nav = [
   ['Tekshiruv natijasi', FileCheck],
   ['Xatolar daftari', TriangleAlert],
   ['Suhbatga tayyorgarlik', Briefcase],
+  ['Ustaxona', FileSpreadsheet],
 ]
 let unreadable=''
 const key = 'hisoblab-v1',
@@ -1079,6 +1081,7 @@ function App({ initialPage = 0, initialStep = 0 }) {
         ))}
       </section>
     )
+  if (p === 18) body = <Classroom db={db} open={open} date={date} />
   const hits = term ? ls.filter((a) => matches(a, term)).slice(0, 8) : []
   const link = (i) => {
     let [name, I] = nav[i]
@@ -1106,7 +1109,7 @@ function App({ initialPage = 0, initialStep = 0 }) {
             <X />
           </button>
         </strong>
-        {nav.slice(0, 14).map((_, i) => link(i))}
+        {[0, 1, 2, 18, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].map(link)}
       </aside>
       {menu && <div className="shade" onClick={() => M(false)} />}
       <main>

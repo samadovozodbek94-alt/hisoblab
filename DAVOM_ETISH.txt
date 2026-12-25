@@ -1,4 +1,4 @@
-HisobLab 2.3   •   15 bob   •   25-dekabr 2026
+HisobLab 2.4   •   15 bob   •   2026
 
 BOSHLASH
 
@@ -6,7 +6,7 @@ BOSHLASH
 2. HisobLab.html faylini Chrome yoki Edge orqali oching. Oflayn foydalanish uchun
    ChatGPT obunasi, Node.js va internet talab qilinmaydi.
 3. Eski natijalar kerak bo‘lsa, 2.2 nusxasida Sozlamalar → JSON eksportni tanlang.
-   2.3 nusxasida Sozlamalar → JSON import orqali shu zaxirani yuklang.
+   2.4 nusxasida Sozlamalar → JSON import orqali shu zaxirani yuklang.
    Import joriy profilni almashtiradi. Zaxira faylini alohida saqlang.
 4. Tekshiruvda aynan ushbu ZIP ichidagi Excel andozalarini ishlating.
    Avvalgi ishingizni saqlab qo‘ying. Ayrim mashqlardagi shartlar yangilandi.
@@ -30,7 +30,7 @@ Oldingi urinishlarning xato raqamlari tarix va CSV faylida saqlanadi.
 ONLAYN XIZMATLAR
 
 Bulut, ochiq reyting, umumiy administrator tahriri va sertifikat reyestri uchun
-2.3 serveri va DB bog‘lanishi kerak. ZIP fayli jonli saytni o‘zgartirmaydi.
+2.4 serveri va DB bog‘lanishi kerak. ZIP fayli jonli saytni o‘zgartirmaydi.
 Yangi serverni joylashtirish bo‘yicha README.md faylini o‘qing.
 Google Client ID administrator panelida keyin sozlanishi mumkin.
 

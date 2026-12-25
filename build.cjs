@@ -23,7 +23,7 @@ const js = require('esbuild').buildSync({
   },
 }).outputFiles[0].text
 const html =
-  '<!DOCTYPE html><html lang="uz"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HisobLab 2.3 · Bilimdan amaliyotga</title><style>@font-face{font-family:M;src:url(data:font/woff2;base64,' +
+  '<!DOCTYPE html><html lang="uz"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HisobLab 2.4 · Bilimdan amaliyotga</title><style>@font-face{font-family:M;src:url(data:font/woff2;base64,' +
   b64('font.woff2') +
   ');font-weight:200 800}' +
   read('style.css') +
