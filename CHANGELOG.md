@@ -1,3 +1,13 @@
+# HisobLab 2.4.0
+
+- **Ustaxona** bo‘limida o‘zbek, rus va ingliz tillaridagi boshqaruvlar paydo bo‘ldi. Kursning asosiy tili o‘zbekcha.
+- 42 juft EN/RU funksiya nomini tarjima qilish, ajratkichlar, qavslar va qo‘shtirnoqlarni tekshirish qo‘shildi.
+- Bank, kassa, xaridor va yetkazib beruvchi bo‘yicha uchta provodka mashqi qo‘shildi.
+- Dars oralig‘i bo‘yicha vazifa berish, ism talab qilmaydigan ixtiyoriy hisobotlar va guruh jamlamasi qo‘shildi.
+- Dastur kodi MIT shartlarida. Darslar, test savollari, andozalar va brend bundan mustasno. [Tafsilotlar](RIGHTS.md).
+- New standalone modules for formula translation and local classroom summaries. No new runtime dependencies or database migrations.
+- New bilingual guides, contributor workflow, screenshots and automated checks. See [verification scope](DEVELOPMENT.md).
+
 # HisobLab 2.3
 
 25-dekabr 2026. To‘qqizta tuzatish va yangi sinovlar TEKSHIRUV.txt da. Boshlash uchun DAVOM_ETISH.txt faylini o‘qing. Quyidagi 2.2 qaydlari avvalgi versiyaga tegishli.

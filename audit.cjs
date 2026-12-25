@@ -3,7 +3,7 @@ let src = fs.readFileSync('app.jsx', 'utf8').split('// Browser entry point')[0]
 src += `
 import {renderToStaticMarkup as render} from 'react-dom/server'
 let testPage=0,testStep=0,total=0
-for(testPage of [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,16,17]){
+for(testPage of [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,16,17,18]){
  for(let i=1;i<=([2,14].includes(testPage)?180:1);i++){
  db.id=i
  for(testStep=0;testStep<(testPage===14?4:1);testStep++){
@@ -13,7 +13,7 @@ for(testPage of [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,16,17]){
  }
  }
 }
-if(total!==915)throw Error('Incomplete audit')
+if(total!==916)throw Error('Incomplete audit')
 console.log(total,'screen states passed')
 const check=require('node:assert/strict')
 for (const lesson of lessons) {

@@ -7,7 +7,8 @@
     "build:server": "node build.cjs server",
     "validate": "node scripts/validate-artifact.mjs",
     "workbooks": "node workbooks.cjs",
-    "test": "node test.cjs && node regression.cjs && node audit.cjs && node audit23.cjs && node servertest.mjs && npm run validate"
+    "test": "node test-kit.mjs && node test.cjs && node regression.cjs && node audit.cjs && node audit23.cjs && node servertest.mjs && npm run validate",
+    "check": "npm run workbooks && npm run build && npm test"
   },
   "dependencies": {
     "react": "19.2.3",
@@ -18,7 +19,7 @@
     "esbuild": "0.25.9",
     "@fontsource-variable/manrope": "*"
   },
-  "version": "2.3.0",
+  "version": "2.4.0",
   "type": "module",
   "engines": {
     "node": ">=24"

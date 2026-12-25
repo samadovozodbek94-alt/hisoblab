@@ -27,6 +27,6 @@ for (const file of ['0000_progress.sql', '0001_academy.sql']) {
 }
 const response = await workerModule.default.fetch(new Request('https://test.invalid/'), {})
 assert.equal(response.status, 200)
-assert.match(await response.text(), /<title>HisobLab 2\.3/)
+assert.match(await response.text(), /<title>HisobLab 2\.4/)
 if (process.argv.includes('--publish'))
   assert.ok(JSON.parse(manifest).project_id, 'Provide the registered Sites project ID before publishing')
