@@ -1,0 +1,64 @@
+HISOBLAB 2.3    /    25.12.2026
+2.2 auditidagi to‘qqiz band bo‘yicha yangilanishlar
+
+1. Formulalar
+   Tekshiruvchi natijani o‘zgartiruvchi sinov qiymatlaridan ham foydalanadi.
+   Eski auditdagi 93 ta asossiz ball holati qayta tekshirildi. 899 ta H3
+   katagida doimiy natijali sinov formulalaridan hech biri ball olmadi.
+   17-darsning 5-mashqi va bir nechta boshqa chegara shartlari yangilandi.
+   To‘g‘ri nazorat yechimlari 900/900. Har bir fayl uchun 0, 20, 40, 60, 80,
+   100 ball tekshirildi. Ushbu tekshiruv barcha mumkin bo‘lgan formulalar
+   uchun matematik tenglik isboti hisoblanmaydi.
+
+2. JSON nusxasi
+   Tarix, konspekt, loyiha, natija, tahrir, kalendar, xatolar va imtihon
+   tarkibi almashtirishdan oldin tekshiriladi. Noto‘g‘ri ma’lumot rad etiladi.
+   Brauzer xotirasidagi buzilgan nusxani alohida yuklab olish mumkin.
+
+3. Administrator savollari
+   Dars, modul, oraliq va yakuniy sinov tanlanadi. Qo‘shimcha savolning
+   yakuniy imtihondagi eski tahriri serverda alohida saqlanadi.
+   Savol o‘zgargach va olib tashlangach eski urinish tekshirildi.
+
+4. Imtihondagi savollar soni
+   Ekrandagi son sinovga kiradigan ro‘yxatdan olinadi.
+   Birinchi modulga qo‘shilgan 181-dars bilan 21 ta savol ko‘rsatildi va ochildi.
+
+5. Simulyator va Excel
+   FALSE, ЛОЖЬ, 0 hamda TRUE, ИСТИНА, 1 bitta tahlilchidan o‘tadi.
+   NETWORKDAYS dam olish kunlari va uchinchi argumentdagi bayramlarni
+   hisobga oladi. Ortiqcha argumentga xato xabari chiqadi.
+
+6. Katta profil
+   360 savolli bazaviy sinovda tanlov tartibi va javob indekslari saqlanadi.
+   410 000 belgili konspektli profil va imtihon mahalliy serverga saqlandi.
+   Katta nusxalar uzatishda siqiladi. Siqilgandan keyingi 550 000 bayt
+   cheklovi saqlandi. Xatoda JSON nusxa olish bo‘yicha bildirishnoma chiqadi.
+
+7. O‘tish chegarasi
+   287/360 — 79,72%, o‘tmadi. 288/360 — 80%, o‘tdi.
+   Interfeys va sinov serveri bir xil mezonni ishlatadi. Natija ko‘rsatishda
+   foizning yuzdan bir qismigacha olinadi. O‘tish to‘g‘ri javoblar soniga bog‘liq.
+
+8. Statistika va xatolar
+   Test turi, mavzu, urinish raqami, xato savollar va darslar CSV ga yoziladi.
+   Xatolar daftarida savol, tanlangan javob, yechim va darsga o‘tish mavjud.
+   Qayta urinish va 100% natijadan so‘ng ro‘yxat yangilanishi tekshirildi.
+
+9. Yangi misollar
+   Avval misolsiz qolgan 46 ta darsga ma’lumot va izohlar qo‘shildi.
+   1-darsda tasodifiy misol, qolgan 179 ta darsda jami 449 ta variant bor.
+   54-dars sonlar uchun COUNT, to‘ldirilgan kataklar uchun COUNTA ni ajratadi.
+
+QAMROV
+
+• 915 ta sahifa holati, jumladan 720 ta dars bosqichi HTML ga chiqarildi.
+• 15 ta modul ZIP fayli, jami 180 ta XLSX va 180 ta TXT tekshirildi.
+• LibreOffice Calc bilan 899 ta H3 nazorat formulasi alohida jamlanma jadvalda
+  qayta hisoblandi. 1-darsdagi maxsus mashq alohida tekshirildi.
+• 11–180-darslarning 1 360 ta sonli test formulasi Calc bilan solishtirildi.
+• Sinovlar Node.js 24, React komponentlari, mahalliy Worker va vaqtinchalik
+  SQLite bazasida bajarildi. 180, 190 va 360 savolli imtihonlar tekshirildi.
+• Brauzerda vizual tekshiruv, mobil qurilma, haqiqiy Microsoft Excel,
+  jonli D1, Google OAuth, QR skanerlash va chop etish sinovi bajarilmadi.
+• 2.2 dagi style.css, shrift, asosiy rasm va menyu tartibi saqlandi.

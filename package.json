@@ -1,0 +1,26 @@
+{
+  "name": "hisoblab",
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs",
+    "build:offline": "node build.cjs offline",
+    "build:server": "node build.cjs server",
+    "validate": "node scripts/validate-artifact.mjs",
+    "workbooks": "node workbooks.cjs",
+    "test": "node test.cjs && node regression.cjs && node audit.cjs && node audit23.cjs && node servertest.mjs && npm run validate"
+  },
+  "dependencies": {
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "lucide-react": "0.542.0",
+    "fflate": "0.7.5",
+    "qrcode": "1.5.4",
+    "esbuild": "0.25.9",
+    "@fontsource-variable/manrope": "*"
+  },
+  "version": "2.3.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  }
+}

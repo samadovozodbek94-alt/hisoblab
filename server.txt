@@ -1,0 +1,104 @@
+const digest=async k=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(k))),v=>v.toString(16).padStart(2,'0')).join('')
+const json=(o,status=200)=>Response.json(o,{status,headers:{'Cache-Control':'no-store'}})
+const fail=(msg='Kalitni tekshiring',n=403)=>json({error:msg},n)
+const decode=s=>Uint8Array.from(atob(s.replaceAll('-','+').replaceAll('_','/')),x=>x.charCodeAt(0))
+async function google(token,client){
+ let [a,b,c]=token.split('.'),parse=x=>JSON.parse(new TextDecoder().decode(decode(x))),h=parse(a),u=parse(b)
+ if(!client||h.alg!=='RS256'||u.aud!==client||u.iss!=='https://accounts.google.com'&&u.iss!=='accounts.google.com'||!(u.exp>Date.now()/1000)||!u.sub)throw Error()
+ let data=await(await fetch('https://www.googleapis.com/oauth2/v3/certs')).json()
+ let key=await crypto.subtle.importKey('jwk',data.keys.find(k=>k.kid===h.kid),{name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'},false,['verify'])
+ if(!await crypto.subtle.verify('RSASSA-PKCS1-v1_5',key,decode(c),new TextEncoder().encode(a+'.'+b)))throw Error()
+ return digest('google_'+u.sub)
+}
+export default {async fetch(req,env){
+ const url=new URL(req.url),p=url.pathname.slice(5),db=env.DB
+ if(url.pathname==='/favicon.ico')return new Response(null,{status:204})
+ if(!url.pathname.startsWith('/api/'))return new Response(page,{headers:{'Content-Type':'text/html; charset=utf-8','Referrer-Policy':'no-referrer','X-Content-Type-Options':'nosniff'}})
+ const stmt=(sql,...args)=>args.length?db.prepare(sql).bind(...args):db.prepare(sql)
+ const one=(...args)=>stmt(...args).first(),rows=async(...args)=>(await stmt(...args).all()).results
+ const post=req.method==='POST'
+ try{
+ if(post&&req.headers.get('Origin')!==url.origin)return fail()
+ if(post&&(!Number(req.headers.get('Content-Length'))||+req.headers.get('Content-Length')>550000))return fail('Fayl hajmi 530 KB dan oshmasin',413)
+ const body=post?await req.json():{}
+ if(p==='catalog')return json(Object.fromEntries((await rows("SELECT * FROM catalog WHERE id NOT LIKE 'file:%' AND id NOT LIKE 'examrev:%'")).map(o=>[o.id,JSON.parse(o.payload)])))
+ if(p.startsWith('file/'))return json(JSON.parse((await one('SELECT payload FROM catalog WHERE id=?','file:'+Number(p.split('/')[1])))?.payload||'null'))
+ if(p==='leaders')return json(await rows("SELECT nick,points FROM members WHERE visible=1 AND locked=0 ORDER BY points DESC, updated ASC LIMIT 100"))
+ if(p.startsWith('cert/'))return json(await one('SELECT c.id,person,grade,created FROM certificates c JOIN members m ON c.owner=m.id WHERE c.id=? AND m.locked=0',p.split('/')[1]))
+ if(p==='google'&&post){
+ let client=await one("SELECT payload FROM catalog WHERE id='google'")
+ let id=await google(body.token,JSON.parse(client?.payload||'null')),k=crypto.randomUUID()+crypto.randomUUID()
+ await db.batch([stmt('DELETE FROM sessions WHERE expiry<?',Date.now()),stmt('INSERT INTO sessions VALUES (?,?,?)',await digest(k),id,Date.now()+7*86400000)])
+ return json({k})
+ }
+ if(p==='admin'){
+ if(!env.ADMIN_DIGEST||await digest(req.headers.get('X-Admin')||'')!==env.ADMIN_DIGEST)return fail()
+ if(post){
+ const {action,id,value}=body
+ if(action==='lock')await stmt('UPDATE members SET locked=? WHERE id=?',value?1:0,id).run()
+ else if(action==='revoke')await stmt('DELETE FROM certificates WHERE id=?',id).run()
+ else if(action==='delete'&&!String(id).startsWith('examrev:'))await stmt('DELETE FROM catalog WHERE id=?',id).run()
+ else if(action==='save'&&/^(announcement|google|lesson:\d+|file:\d+|exam:\d+)$/.test(id)){
+ if(id==='google'&&!/^[\w-]+\.apps\.googleusercontent\.com$/.test(value))return fail('Client ID shakli noto‘g‘ri',400)
+ if(id.startsWith('exam:')){
+   if(!value.title?.trim()||!value.q?.trim()||!Number.isFinite(value.n)||Math.abs(value.n)>1e12)return fail('Savol va sonli javobni tekshiring.',400)
+   const scopes=value.scopes??['lesson','module','checkpoint']
+   if(!Array.isArray(scopes)||!scopes.length||!scopes.every(s=>['lesson','module','checkpoint','final'].includes(s)))return fail('Sinov turini tanlang.',400)
+   value.scopes=scopes
+   value.revision=crypto.randomUUID()
+   if(scopes.includes('final'))await stmt('INSERT INTO catalog VALUES (?,?)','examrev:'+value.revision,JSON.stringify({id:Number(id.split(':')[1]),n:value.n})).run()
+ }
+ if(id.startsWith('lesson:')&&(!value.title||!Number.isFinite(value.n)))return fail('Darsni tekshiring',400)
+ await stmt('INSERT INTO catalog VALUES (?,?) ON CONFLICT(id) DO UPDATE SET payload=excluded.payload',id,JSON.stringify(value)).run()
+ }else return fail('Amal topilmadi',400)
+ }
+ return json({people:await rows('SELECT m.*,c.id cert FROM members m LEFT JOIN certificates c ON m.id=c.owner ORDER BY updated DESC LIMIT 500'),files:await rows("SELECT id FROM catalog WHERE id LIKE 'file:%'"),total:(await one('SELECT COUNT(*) n FROM members')).n})
+ }
+ const k=req.headers.get('X-HL')||''
+ if(!/^[0-9a-f-]{72}$/.test(k))return fail()
+ const hash=await digest(k),session=await one('SELECT * FROM sessions WHERE token=?',hash)
+ if(session&&session.expiry<Date.now())return fail('Google orqali qayta kiring.')
+ const id=session?.owner||hash
+ let m=await one('SELECT * FROM members WHERE id=?',id)
+ if(m?.locked)return fail('Profil cheklangan')
+ if(p==='data'){
+ if(post){
+ if(!body.scores||!body.notes||!Array.isArray(body.history))return fail('Nusxa noto‘g‘ri',400)
+ let rev=Number(req.headers.get('X-Revision')||0)
+ if(rev!==(m?.rev||0))return fail('Boshqa qurilmada yangi nusxa bor. JSON saqlab, bulutdan yuklang.',409)
+ 
+ await stmt('INSERT INTO members(id) VALUES(?) ON CONFLICT DO NOTHING',id).run()
+ let batch=await db.batch([stmt('INSERT OR REPLACE INTO progress(token,data) SELECT ?,? WHERE EXISTS(SELECT 1 FROM members WHERE id=? AND rev=?)',id,JSON.stringify(body),id,rev),stmt('UPDATE members SET rev=rev+1,nick=?,visible=?,updated=? WHERE id=? AND rev=?',String(body.name||'Mehmon').slice(0,45),body.publicRank?1:0,Date.now(),id,rev)])
+ if(!batch[0].meta.changes)return fail('Yangi nusxa bor',409)
+ return json({saved:true,rev:rev+1})
+ }
+ return json({data:(await one('SELECT data FROM progress WHERE token=?',id))?.data||null,rev:m?.rev||0})
+ }
+ if(p==='exam'&&post&&m){
+ let data=JSON.parse((await one('SELECT data FROM progress WHERE token=?',id)).data)
+ // Keep grading attempts saved before the Excel basics revision.
+ const refs=body.refs??[]
+ if(!Array.isArray(body.answers)||!Array.isArray(refs)||!refs.every(x=>typeof x==='string'&&/^[a-f0-9-]{36}$/.test(x)))return fail('Imtihon shakli noto‘g‘ri',400)
+ const key=refs.length?[...currentAnswers]:body.answers.length===answers.length?answers:body.answers.length===previousAnswers.length?previousAnswers:currentAnswers
+ if(refs.length){
+   const revisions=new Map((await rows("SELECT * FROM catalog WHERE id IN (SELECT 'examrev:'||value FROM json_each(?))",JSON.stringify(refs))).map(r=>[r.id.slice(8),JSON.parse(r.payload)]))
+   let prev=0
+   for(const ref of refs){
+     const a=revisions.get(ref)
+     if(!a||a.id<=prev)return fail('Imtihon versiyasi topilmadi.',400)
+     key.push(a.n);prev=a.id
+   }
+ }
+ if(body.answers.length!==key.length)return fail('Savollar soni mos emas.',400)
+ const hits=key.filter((x,i)=>body.answers[i]===x).length
+ const score=Math.floor(10000*hits/key.length)/100
+ await stmt('UPDATE members SET points=MAX(points,?) WHERE id=?',score,id).run()
+ if(body.rankingOnly)return json({score})
+ if(hits*5<key.length*4||!answers.every((_,i)=>data.scores[i+1]>=80))return json({score,error:'180 ta darsda kamida 80 ball va yakuniy imtihonda kamida 80% to‘g‘ri javob kerak.'},400)
+ if(!m.nick||m.nick==='Mehmon')return fail('Sozlamalarda ismingizni kiriting.',400)
+ await stmt('INSERT INTO certificates VALUES(?,?,?,?,?) ON CONFLICT(owner) DO UPDATE SET grade=MAX(grade,excluded.grade),person=excluded.person',crypto.randomUUID(),m.nick,id,score,Date.now()).run()
+ return json(await one('SELECT id,person,grade,created FROM certificates WHERE owner=?',id))
+ }
+ return fail('Manzil topilmadi',404)
+ }catch{return fail('So‘rov bajarilmadi. Ulanish va sozlamalarni tekshiring.',400)}
+}}

@@ -1,0 +1,37 @@
+HisobLab 2.3   •   15 bob   •   25-dekabr 2026
+
+BOSHLASH
+
+1. ZIP arxivini alohida papkaga to‘liq chiqaring.
+2. HisobLab.html faylini Chrome yoki Edge orqali oching. Oflayn foydalanish uchun
+   ChatGPT obunasi, Node.js va internet talab qilinmaydi.
+3. Eski natijalar kerak bo‘lsa, 2.2 nusxasida Sozlamalar → JSON eksportni tanlang.
+   2.3 nusxasida Sozlamalar → JSON import orqali shu zaxirani yuklang.
+   Import joriy profilni almashtiradi. Zaxira faylini alohida saqlang.
+4. Tekshiruvda aynan ushbu ZIP ichidagi Excel andozalarini ishlating.
+   Avvalgi ishingizni saqlab qo‘ying. Ayrim mashqlardagi shartlar yangilandi.
+
+O‘QISH
+
+Excel papkasida 15 bob bo‘yicha 180 ta andoza, jami 900 ta mustaqil mashq bor.
+1-darsdagi birinchi mashq uchun B2, C5:C11 va B16:D17 bilan ishlang.
+Qolgan 899 ta mashqda sariq H3 ga formula yozing. Har varaq 20 ball.
+4 ta to‘g‘ri varaq darsdan o‘tish uchun yetarli.
+Saytdagi asosiy mashqqa to‘g‘ri javob ham 100 ball beradi.
+Simulyator va «Yangi misol» bahoni o‘zgartirmaydi.
+
+Yakuniy imtihonda kamida 80 foiz to‘g‘ri javob talab qilinadi.
+Standart 360 savoldan kamida 288 tasiga to‘g‘ri javob berish kerak.
+Savollar qo‘shilganda zarur son ekranda yangilanadi.
+Xatolarni Statistika → Xatolar daftari bo‘limidan ko‘ring.
+Sinovni takrorlaganda uning eng so‘nggi xatolari daftarda qoladi.
+Oldingi urinishlarning xato raqamlari tarix va CSV faylida saqlanadi.
+
+ONLAYN XIZMATLAR
+
+Bulut, ochiq reyting, umumiy administrator tahriri va sertifikat reyestri uchun
+2.3 serveri va DB bog‘lanishi kerak. ZIP fayli jonli saytni o‘zgartirmaydi.
+Yangi serverni joylashtirish bo‘yicha README.md faylini o‘qing.
+Google Client ID administrator panelida keyin sozlanishi mumkin.
+
+Tekshiruv natijalari TEKSHIRUV.txt faylida, manba kodi arxivning bosh papkasida.
